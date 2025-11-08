@@ -34,7 +34,6 @@ export default function Navbar() {
         <ul className="flex space-x-6 items-center">
           <li><Link to="/" className={linkClass("/")}>Inicio</Link></li>
           <li><Link to="/productos" className={linkClass("/productos")}>Productos</Link></li>
-          <li><Link to="/ofertas" className={linkClass("/ofertas")}>Ofertas</Link></li>
           <li><Link to="/contacto" className={linkClass("/contacto")}>Contacto</Link></li>
 
           {/* 🛒 Botón del carrito */}

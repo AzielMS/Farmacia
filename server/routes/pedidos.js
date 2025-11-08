@@ -1,5 +1,6 @@
+// server/routes/pedidos.js
 import express from "express";
-import { pool } from "../db/connection.js";
+import pool from "../db/connection.js";
 
 const router = express.Router();
 
@@ -16,11 +17,11 @@ router.post("/", async (req, res) => {
 
     const pedidoId = pedidoResult.insertId;
 
-    // Insertar los productos del pedido (ahora con cantidad)
+    // Insertar los productos del pedido
     for (const prod of productos) {
       await pool.query(
-        "INSERT INTO detalle_pedidos (pedido_id, producto_id, nombre_producto, precio, cantidad) VALUES (?, ?, ?, ?, ?)",
-        [pedidoId, prod.id, prod.nombre, prod.precio, prod.cantidad || 1]
+        "INSERT INTO detalle_pedidos (pedido_id, producto_id, nombre_producto, precio) VALUES (?, ?, ?, ?)",
+        [pedidoId, prod.id, prod.nombre, prod.precio]
       );
     }
 
